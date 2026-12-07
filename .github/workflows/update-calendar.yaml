@@ -29,6 +29,6 @@ jobs:
       - name: Commit and push .ics file
         run: |
           git config --global user.name "github-actions[bot]"
-          git add events.ics
+          git add events*.ics
           git commit -m "Update events.ics [auto]" || echo "No changes to commit"
           git push

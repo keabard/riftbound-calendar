@@ -2,224 +2,189 @@ import z from 'zod'
 import ics, { EventAttributes } from 'ics'
 import { writeFileSync } from 'fs'
 
-const PARIS_COORDINATES = { latitude: 48.8571346, longitude: 2.3479679, radius: 8 }
-const BRETIGNY_COORDINATES = { latitude: 48.6009488, longitude: 2.2577348, radius: 8 }
-const LE_MANS_COORDINATES = { latitude: 48.006110, longitude: 0.199556, radius: 4 }
+const MILE_IN_METERS = 1609.344
 
-const mapUVSEventToICSEvent = (event: EventLocatorResponse['results'][number]): EventAttributes => {
-  const today = new Date()
-  const startDate = new Date(event.start_datetime)
-  const endDate = event.end_datetime ? new Date(event.end_datetime) : new Date(startDate.getTime() + 3 * 60 * 60 * 1000); // Default to 3 hours if no end date
+const CALENDARS = [
+  { file: 'events.ics', latitude: 48.8571346, longitude: 2.3479679, radiusMiles: 8 }, // Paris
+  { file: 'events_le_mans.ics', latitude: 48.00611, longitude: 0.199556, radiusMiles: 4 },
+  { file: 'events_bretigny.ics', latitude: 48.6009488, longitude: 2.2577348, radiusMiles: 8 },
+]
+
+// API used by https://playriftbound.com/en-US/events. It only accepts the Apollo persisted
+// queries of the site. If a query hash stops working (PersistedQueryNotFound), take the new id
+// of the operation from the site's persisted query manifest: the JS chunk whose content holds
+// `"name":"CompeteTournamentSearch"`, listed in the browser's network tab.
+const GQL_URL = 'https://playriftbound.com/api/gql'
+const QUERY_HASHES = {
+  CompeteTournamentSearch: '868030f676276bec926c740aada7129713d4097f6e2dd7c3a0451c4fb43852eb',
+}
+const GQL_HEADERS = {
+  'content-type': 'application/json',
+  'apollographql-client-name': 'Esports Web',
+  'apollographql-client-version': '4b291a7',
+}
+const PAGE_SIZE = 100
+const MAX_PAGES = 10
+
+// The search gives no end time: the duration comes from the event type and start hour.
+const HOUR_MS = 60 * 60 * 1000
+const LONG_EVENT_TYPES = ['PRE_RIFT', 'SUMMONER_SKIRMISH', 'CHALLENGE_SERIES'] // all-day when starting in the morning
+const EVENTS_TIMEZONE = 'Europe/Paris' // every calendar is in France
+
+const startHourInEventsTimezone = (date: Date) =>
+  Number(new Intl.DateTimeFormat('en-GB', { hour: '2-digit', hourCycle: 'h23', timeZone: EVENTS_TIMEZONE }).format(date))
+
+const estimateDurationMs = (tournamentType: string | null | undefined, startDate: Date) => {
+  const startsInTheMorning = startHourInEventsTimezone(startDate) < 12
+  if (tournamentType && LONG_EVENT_TYPES.includes(tournamentType) && startsInTheMorning) return 8 * HOUR_MS
+  return 3 * HOUR_MS
+}
+
+const tournamentSchema = z.object({
+  distanceMeters: z.number().nullish(),
+  organizer: z.object({ name: z.string() }),
+  tournament: z.object({
+    id: z.string(),
+    name: z.string(),
+    startsAt: z.string(),
+    pricing: z.string().nullish(),
+    entryFee: z.object({ currency: z.string(), minorUnits: z.number() }).nullish(),
+    config: z
+      .object({
+        format: z.string().nullish(),
+        playerFormat: z.string().nullish(),
+        tournamentType: z.string().nullish(),
+        participantCapacity: z.number().nullish(),
+      })
+      .nullish(),
+    registrantCounts: z.array(z.object({ count: z.number(), status: z.string() })).nullish(),
+    tournamentLocation: z
+      .object({
+        formattedAddress: z.string().nullish(),
+        latitude: z.number().nullish(),
+        longitude: z.number().nullish(),
+      })
+      .nullish(),
+  }),
+})
+type Tournament = z.infer<typeof tournamentSchema>
+
+const searchDataSchema = z.object({
+  competeTournamentSearch: z.object({
+    edges: z.array(z.object({ node: tournamentSchema })),
+    pageInfo: z.object({ endCursor: z.string().nullable(), hasNextPage: z.boolean() }),
+  }),
+})
+
+const gqlErrorsSchema = z.object({ errors: z.array(z.object({ message: z.string() })).nullish(), data: z.unknown() })
+
+const queryGql = async <T extends z.ZodTypeAny>(
+  operationName: keyof typeof QUERY_HASHES,
+  variables: object,
+  dataSchema: T,
+): Promise<z.infer<T>> => {
+  const params = new URLSearchParams({
+    operationName,
+    variables: JSON.stringify(variables),
+    extensions: JSON.stringify({ persistedQuery: { version: 1, sha256Hash: QUERY_HASHES[operationName] } }),
+  })
+  const response = await fetch(`${GQL_URL}?${params}`, { headers: GQL_HEADERS })
+  const body = gqlErrorsSchema.parse(await response.json())
+  if (!response.ok || body.errors?.length || !body.data) {
+    throw new Error(`Riftbound API error on ${operationName} (HTTP ${response.status}): ${JSON.stringify(body.errors)}`)
+  }
+  return dataSchema.parse(body.data)
+}
+
+const humanize = (value: string | null | undefined) =>
+  value ? value.toLowerCase().replace(/_/g, ' ').replace(/^\w/, (c) => c.toUpperCase()) : undefined
+
+const toDateArray = (date: Date): ics.DateArray => [
+  date.getUTCFullYear(),
+  date.getUTCMonth() + 1,
+  date.getUTCDate(),
+  date.getUTCHours(),
+  date.getUTCMinutes(),
+]
+
+const mapTournamentToICSEvent = ({ organizer, tournament }: Tournament): EventAttributes => {
+  const { config, entryFee, tournamentLocation: location } = tournament
+  const startDate = new Date(tournament.startsAt)
+  const endDate = new Date(startDate.getTime() + estimateDurationMs(config?.tournamentType, startDate))
+  const url = `https://playriftbound.com/en-US/events/${tournament.id}`
+
+  const registered = tournament.registrantCounts?.find((c) => c.status === 'REGISTERED')?.count ?? 0
+  const price = entryFee
+    ? new Intl.NumberFormat('fr-FR', { style: 'currency', currency: entryFee.currency }).format(entryFee.minorUnits / 100)
+    : tournament.pricing === 'FREE' ? 'Gratuit' : humanize(tournament.pricing)
+  // The link also opens the description: Google Calendar and Outlook do not show the URL field.
+  const summary = [
+    [humanize(config?.tournamentType), humanize(config?.playerFormat)?.replace('One v one', '1v1'), humanize(config?.format)]
+      .filter(Boolean)
+      .join(' • '),
+    price && `Prix : ${price}`,
+    config?.participantCapacity && `Joueurs : ${registered}/${config.participantCapacity}`,
+  ]
+    .filter(Boolean)
+    .join('\n')
+  const description = [url, summary].filter(Boolean).join('\n\n')
 
   return {
-    start: [
-      startDate.getFullYear(),
-      startDate.getMonth() + 1,
-      startDate.getDate(),
-      startDate.getHours(),
-      startDate.getMinutes(),
-    ],
-    end: [
-      endDate.getFullYear(),
-      endDate.getMonth() + 1,
-      endDate.getDate(),
-      endDate.getHours(),
-      endDate.getMinutes(),
-    ],
-    title: `${event.store.name} - ${event.name}`,
-    description: event.description.replace(/<[^>]+>/g, ''),
-    location: event.full_address,
-    url: `https://locator.riftbound.uvsgames.com/events/${event.id}`,
-    geo: { lat: event.latitude, lon: event.longitude },
-    lastModified: [
-      today.getFullYear(),
-      today.getMonth() + 1,
-      today.getDate(),
-      today.getHours(),
-      today.getMinutes(),
-    ],
+    uid: `${tournament.id}@playriftbound.com`,
+    start: toDateArray(startDate),
+    startInputType: 'utc',
+    startOutputType: 'utc',
+    end: toDateArray(endDate),
+    endInputType: 'utc',
+    endOutputType: 'utc',
+    title: `${organizer.name} - ${tournament.name}`,
+    description,
+    location: location?.formattedAddress ?? undefined,
+    url,
+    geo: location?.latitude != null && location?.longitude != null ? { lat: location.latitude, lon: location.longitude } : undefined,
+    lastModified: toDateArray(new Date()),
   }
 }
 
+const searchTournaments = async (latitude: number, longitude: number, radiusMiles: number) => {
+  const tournaments: Tournament[] = []
+  let after: string | null = null
 
-const eventLocatorResponseSchema = z.object({
-  page_size: z.number(),
-  count: z.number(),
-  total: z.number(),
-  current_page_number: z.number(),
-  next_page_number: z.number().nullable(),
-  next: z.number().nullable(),
-  previous: z.number().nullable(),
-  previous_page_number: z.number().nullable(),
-  results: z.array(
-    z.object({
-      id: z.number(),
-      full_header_image_url: z.string(),
-      start_datetime: z.string(),
-      end_datetime: z.string().nullable(),
-      day_2_start_datetime: z.null(),
-      timer_end_datetime: z.string().nullable(),
-      timer_paused_at_datetime: z.string().nullable(),
-      timer_is_running: z.boolean(),
-      description: z.string(),
-      settings: z.object({
-        id: z.number(),
-        decklist_status: z.string(),
-        decklists_on_spicerack: z.boolean(),
-        event_lifecycle_status: z.string(),
-        show_registration_button: z.boolean(),
-        round_duration_in_minutes: z.number(),
-        payment_in_store: z.boolean(),
-        payment_on_spicerack: z.boolean(),
-        maximum_number_of_game_wins_per_match: z.number(),
-        maximum_number_of_draws_per_match: z.null(),
-        checkin_methods: z.array(z.string()),
-        stripe_price_id: z.string().nullable(),
-        maximum_number_of_players_in_match: z.number(),
-        enable_waitlist: z.boolean()
-      }),
-      tournament_phases: z.array(
-        z.object({
-          id: z.number(),
-          phase_name: z.string(),
-          phase_description: z.string(),
-          first_round_type: z.string().nullable(),
-          status: z.string(),
-          order_in_phases: z.number(),
-          number_of_rounds: z.number().nullable(),
-          round_type: z.string(),
-          rank_required_to_enter_phase: z.number().nullable(),
-          effective_maximum_number_of_game_wins_per_match: z.number(),
-          rounds: z.array(z.unknown())
-        })
-      ),
-      registered_user_count: z.number(),
-      full_address: z.string(),
-      name: z.string(),
-      pinned_by_store: z.boolean(),
-      use_verbatim_name: z.boolean(),
-      queue_status: z.string(),
-      game_type: z.string(),
-      source: z.null(),
-      event_status: z.string(),
-      event_format: z.string().nullable(),
-      event_type: z.string(),
-      pairing_system: z.null(),
-      rules_enforcement_level: z.string().nullable(),
-      coordinates: z.object({
-        type: z.string(),
-        coordinates: z.array(z.number())
-      }),
-      timezone: z.string().nullable(),
-      event_address_override: z.string().nullable(),
-      event_is_online: z.boolean(),
-      latitude: z.number(),
-      longitude: z.number(),
-      cost_in_cents: z.number(),
-      currency: z.string(),
-      capacity: z.number(),
-      url: z.null(),
-      number_of_rc_invites: z.null(),
-      top_cut_size: z.null(),
-      number_of_rounds: z.null(),
-      number_of_days: z.number(),
-      is_headlining_event: z.boolean(),
-      is_on_demand: z.boolean(),
-      prevent_sync: z.boolean(),
-      header_image: z.null(),
-      starting_table_number: z.number(),
-      ending_table_number: z.null(),
-      admin_list_display_order: z.number(),
-      prizes_awarded: z.boolean(),
-      is_test_event: z.boolean(),
-      is_template: z.boolean(),
-      tax_enabled: z.boolean(),
-      polymorphic_ctype: z.number(),
-      created_at: z.string(),
-      updated_at: z.string(),
-      created_by: z.number().nullable(),
-      updated_by: z.number().nullable(),
-      game: z.number(),
-      product_list: z.null(),
-      event_factory_created_by: z.null(),
-      event_configuration_template: z.string(),
-      banner_image: z.number(),
-      phase_template_group: z.string(),
-      game_rules_enforcement_level: z.string().nullable(),
-      registration_prerequisite_requires_invitation: z.boolean(),
-      store: z.object({
-        id: z.number(),
-        name: z.string(),
-        full_address: z.string(),
-        city: z.string().nullable(),
-        country: z.string().nullable(),
-        state: z.string().nullable(),
-        latitude: z.number(),
-        longitude: z.number(),
-        website: z.string().nullable(),
-        email: z.string().nullable()
-      }),
-      convention: z.null(),
-      gameplay_format: z.object({ id: z.string(), name: z.string() }),
-      distance_in_miles: z.number().nullable(),
-      display_status: z.string()
-    })
-  )
-})
-type EventLocatorResponse = z.infer<typeof eventLocatorResponseSchema>
-
-const today = new Date()
-
-const parisResponse = await fetch(`https://api.cloudflare.riftbound.uvsgames.com/hydraproxy/api/v2/events/?start_date_after=${today.toISOString()}&display_status=upcoming&latitude=${PARIS_COORDINATES.latitude}&longitude=${PARIS_COORDINATES.longitude}&num_miles=${PARIS_COORDINATES.radius}&upcoming_only=true&game_slug=riftbound&page=1&page_size=200`, {
-	tls: {
-		rejectUnauthorized: false,
-	},
-})
-
-const parisResponseJSON = await parisResponse.json()
-const parisResult = eventLocatorResponseSchema.parse(parisResponseJSON)
-
-ics.createEvents(parisResult.results.map(mapUVSEventToICSEvent), (error, value) => {
-  if (error) {
-    console.log('ICS ERROR', error);
-    return;
+  for (let page = 0; page < MAX_PAGES; page++) {
+    const data: z.infer<typeof searchDataSchema> = await queryGql(
+      'CompeteTournamentSearch',
+      {
+        sport: 'rb',
+        first: PAGE_SIZE,
+        filter: {
+          rb: {
+            coords: { latitude, longitude },
+            startDate: new Date().toISOString(),
+            distanceMeters: Math.round(radiusMiles * MILE_IN_METERS),
+          },
+        },
+        sortBy: { rb: 'DATE' },
+        ...(after ? { after } : {}),
+      },
+      searchDataSchema,
+    )
+    const { edges, pageInfo } = data.competeTournamentSearch
+    tournaments.push(...edges.map((edge) => edge.node))
+    if (!pageInfo.hasNextPage || !pageInfo.endCursor) break
+    after = pageInfo.endCursor
   }
 
-  writeFileSync('events.ics', value);
-});
+  return tournaments
+}
 
-const leMansResponse = await fetch(`https://api.cloudflare.riftbound.uvsgames.com/hydraproxy/api/v2/events/?start_date_after=${today.toISOString()}&display_status=upcoming&latitude=${LE_MANS_COORDINATES.latitude}&longitude=${LE_MANS_COORDINATES.longitude}&num_miles=${LE_MANS_COORDINATES.radius}&upcoming_only=true&game_slug=riftbound&page=1&page_size=200`, {
-	tls: {
-		rejectUnauthorized: false,
-	},
-})
-
-const leMansResponseJSON = await leMansResponse.json()
-const leMansResult = eventLocatorResponseSchema.parse(leMansResponseJSON)
-
-ics.createEvents(leMansResult.results.map(mapUVSEventToICSEvent), (error, value) => {
-  if (error) {
-    console.log('ICS ERROR', error);
-    return;
+for (const { file, latitude, longitude, radiusMiles } of CALENDARS) {
+  const tournaments = await searchTournaments(latitude, longitude, radiusMiles)
+  const { error, value } = ics.createEvents(tournaments.map(mapTournamentToICSEvent))
+  if (error || !value) {
+    console.error(`ICS ERROR for ${file}`, error)
+    process.exitCode = 1
+    continue
   }
-
-  writeFileSync('events_le_mans.ics', value);
-});
-
-const bretignyResponse = await fetch(`https://api.cloudflare.riftbound.uvsgames.com/hydraproxy/api/v2/events/?start_date_after=${today.toISOString()}&display_status=upcoming&latitude=${BRETIGNY_COORDINATES.latitude}&longitude=${BRETIGNY_COORDINATES.longitude}&num_miles=${BRETIGNY_COORDINATES.radius}&upcoming_only=true&game_slug=riftbound&page=1&page_size=200`, {
-	tls: {
-		rejectUnauthorized: false,
-	},
-})
-
-const bretignyResponseJSON = await bretignyResponse.json()
-const bretignyResult = eventLocatorResponseSchema.parse(bretignyResponseJSON)
-
-ics.createEvents(bretignyResult.results.map(mapUVSEventToICSEvent), (error, value) => {
-  if (error) {
-    console.log('ICS ERROR', error);
-    return;
-  }
-
-  writeFileSync('events_bretigny.ics', value);
-});
+  writeFileSync(file, value)
+  console.log(`${file}: ${tournaments.length} events`)
+}

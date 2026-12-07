@@ -5,247 +5,252 @@ PRODID:adamgibbons/ics
 METHOD:PUBLISH
 X-PUBLISHED-TTL:PT1H
 BEGIN:VEVENT
-UID:5vMKu0eSI1WucPbBJ8CJg
-SUMMARY:Ludotrotter Lemans - Friday Evening Nexus Nights - 1v1
-DTSTAMP:20260828T075012Z
-DTSTART:20260828T171500Z
-DTEND:20260828T212500Z
-DESCRIPTION:Pour plus d'informations\, rendez vous sur le discord Ludotrott
-	er Le Mans
-URL:https://locator.riftbound.uvsgames.com/events/882753
+UID:117699832455935101@playriftbound.com
+SUMMARY:Ludotrotter Le Mans - Friday Nexus Nights - Ludotrotter Le Mans - 1
+	1/12/2026 - 19h15
+DTSTAMP:20261207T104834Z
+DTSTART:20261211T181500Z
+DTEND:20261211T211500Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117699832455935101\n\nNe
+	xus night • 1v1 • Constructed\nPrix : 7\,00 €\nJoueurs : 4/32
+URL:https://playriftbound.com/en-US/events/117699832455935101
 GEO:48.004934999999996;0.19318839999999998
 LOCATION:10 Rue Hippolyte Lecornue\, 72100 Le Mans\, France
-LAST-MODIFIED:20260828T075000Z
+LAST-MODIFIED:20261207T094800Z
 END:VEVENT
 BEGIN:VEVENT
-UID:zdLRbyiKEJFwm9cBRm1Uu
-SUMMARY:Ecoloustik - Riftbound construit ou scellé
-DTSTAMP:20260828T075012Z
-DTSTART:20260828T180000Z
-DTEND:20260828T212000Z
-DESCRIPTION:Soirée Riftbound en construit ou scellé
-URL:https://locator.riftbound.uvsgames.com/events/885215
-GEO:48.0329431;0.1748939
-LOCATION:122 Rue Albert Einstein\, Le Mans\, Pays de la Loire\, 72000\, FR
-LAST-MODIFIED:20260828T075000Z
-END:VEVENT
-BEGIN:VEVENT
-UID:yX9IM1bDK4sBGV4ZxZHlT
-SUMMARY:Ludotrotter Lemans - Saturday Morning Summoners' League
-DTSTAMP:20260828T075012Z
-DTSTART:20260829T083000Z
-DTEND:20260829T110000Z
-DESCRIPTION:Pour en savoir plus sur ce nouveau format\, rejoignez notre Dis
-	cord Ludotrotter Le Mans !\n\nCe format vous propose des matchs rapides en
-	 BO1 de 30 minutes. Pendant 7 semaines\, chaque participation vous permett
-	ra de gagner des points afin de progresser dans le classement de votre bou
-	tique.\n\nGravissez les différents rangs\, de Fer à Diamant\, et débloquez
-	 des récompenses exclusives à chaque nouveau palier atteint !
-URL:https://locator.riftbound.uvsgames.com/events/813297
+UID:117093096311920933@playriftbound.com
+SUMMARY:Ludotrotter Le Mans - Skirmish Radiance
+DTSTAMP:20261207T104834Z
+DTSTART:20261213T080000Z
+DTEND:20261213T160000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117093096311920933\n\nSu
+	mmoner skirmish • 1v1 • Constructed\nPrix : 15\,00 €\nJoueurs : 12/32
+URL:https://playriftbound.com/en-US/events/117093096311920933
 GEO:48.004934999999996;0.19318839999999998
 LOCATION:10 Rue Hippolyte Lecornue\, 72100 Le Mans\, France
-LAST-MODIFIED:20260828T075000Z
+LAST-MODIFIED:20261207T094800Z
 END:VEVENT
 BEGIN:VEVENT
-UID:yMNAwroRW9m4qC8I932tc
-SUMMARY:Ecoloustik - Scelle set 4 VO pack ap
-DTSTAMP:20260828T075012Z
-DTSTART:20260902T180000Z
-DTEND:20260902T212000Z
-DESCRIPTION:Scelle set 4 vendetta avec pack ap
-URL:https://locator.riftbound.uvsgames.com/events/870349
-GEO:48.0329431;0.1748939
-LOCATION:122 Rue Albert Einstein\, Le Mans\, Pays de la Loire\, 72000\, FR
-LAST-MODIFIED:20260828T075000Z
-END:VEVENT
-BEGIN:VEVENT
-UID:Qp2L1o4yG_N6pQvJQvhlm
-SUMMARY:sortileges le mans - Wednesday Evening Vendetta Summoner Skirmish I
-DTSTAMP:20260828T075012Z
-DTSTART:20260902T180000Z
-DTEND:20260902T235000Z
-DESCRIPTION:Wednesday Evening Vendetta Summoner Skirmish I
-URL:https://locator.riftbound.uvsgames.com/events/502663
-GEO:48.0042587;0.1950965
-LOCATION:1 b Rue Gambetta\, La Visitation\, Le Mans\, Pays de la Loire\, 72
-	000\, FR
-LAST-MODIFIED:20260828T075000Z
-END:VEVENT
-BEGIN:VEVENT
-UID:5M2o5-pg63qaPBF2anYmK
-SUMMARY:La Boîte à Jeux - Summoners' League
-DTSTAMP:20260828T075012Z
-DTSTART:20260904T173000Z
-DTEND:20260904T200000Z
-URL:https://locator.riftbound.uvsgames.com/events/891745
-GEO:48.000268;0.198692
-LOCATION:20 Bis Rue nationale\, Le Mans\, Pays de la Loire\, 72000\, FR
-LAST-MODIFIED:20260828T075000Z
-END:VEVENT
-BEGIN:VEVENT
-UID:zM9rjo2du8ZNtdbmeVv5U
-SUMMARY:Ludotrotter Lemans - Saturday Morning Summoners' League
-DTSTAMP:20260828T075012Z
-DTSTART:20260905T083000Z
-DTEND:20260905T110000Z
-DESCRIPTION:Pour en savoir plus sur ce nouveau format\, rejoignez notre Dis
-	cord Ludotrotter Le Mans !\n\nCe format vous propose des matchs rapides en
-	 BO1 de 30 minutes. Pendant 7 semaines\, chaque participation vous permett
-	ra de gagner des points afin de progresser dans le classement de votre bou
-	tique.\n\nGravissez les différents rangs\, de Fer à Diamant\, et débloquez
-	 des récompenses exclusives à chaque nouveau palier atteint !
-URL:https://locator.riftbound.uvsgames.com/events/813307
+UID:117699836239522541@playriftbound.com
+SUMMARY:Ludotrotter Le Mans - Friday Nexus Nights - Ludotrotter Le Mans - 1
+	8/12/2026 - 19h15
+DTSTAMP:20261207T104834Z
+DTSTART:20261218T181500Z
+DTEND:20261218T211500Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117699836239522541\n\nNe
+	xus night • 1v1 • Constructed\nPrix : 7\,00 €\nJoueurs : 1/32
+URL:https://playriftbound.com/en-US/events/117699836239522541
 GEO:48.004934999999996;0.19318839999999998
 LOCATION:10 Rue Hippolyte Lecornue\, 72100 Le Mans\, France
-LAST-MODIFIED:20260828T075000Z
+LAST-MODIFIED:20261207T094800Z
 END:VEVENT
 BEGIN:VEVENT
-UID:F_OelyWAMRhgJ59k0hZ3l
-SUMMARY:Ecoloustik - Construit Riftbound
-DTSTAMP:20260828T075012Z
-DTSTART:20260909T180000Z
-DTEND:20260909T212000Z
-DESCRIPTION:Construit \nPaf :7€
-URL:https://locator.riftbound.uvsgames.com/events/870319
-GEO:48.0329431;0.1748939
-LOCATION:122 Rue Albert Einstein\, Le Mans\, Pays de la Loire\, 72000\, FR
-LAST-MODIFIED:20260828T075000Z
+UID:117154930679987759@playriftbound.com
+SUMMARY:Ecoloustik - Skirmish 2 Radiance
+DTSTAMP:20261207T104834Z
+DTSTART:20261220T160000Z
+DTEND:20261220T190000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117154930679987759\n\nSu
+	mmoner skirmish • 1v1 • Constructed\nPrix : 12\,00 €\nJoueurs : 12/16
+URL:https://playriftbound.com/en-US/events/117154930679987759
+GEO:48.033486599999996;0.1746769
+LOCATION:122 Rue Albert Einstein\, 72000 Le Mans\, France
+LAST-MODIFIED:20261207T094800Z
 END:VEVENT
 BEGIN:VEVENT
-UID:4pA-419SiAlC0IjCHF7Bt
-SUMMARY:Ludotrotter Lemans - Saturday Morning Summoners' League
-DTSTAMP:20260828T075012Z
-DTSTART:20260912T083000Z
-DTEND:20260912T110000Z
-DESCRIPTION:Pour en savoir plus sur ce nouveau format\, rejoignez notre Dis
-	cord Ludotrotter Le Mans !\n\nCe format vous propose des matchs rapides en
-	 BO1 de 30 minutes. Pendant 7 semaines\, chaque participation vous permett
-	ra de gagner des points afin de progresser dans le classement de votre bou
-	tique.\n\nGravissez les différents rangs\, de Fer à Diamant\, et débloquez
-	 des récompenses exclusives à chaque nouveau palier atteint !
-URL:https://locator.riftbound.uvsgames.com/events/813309
+UID:117116301480419794@playriftbound.com
+SUMMARY:La boite à Jeux - Radiance Summoner Skirmish 2
+DTSTAMP:20261207T104834Z
+DTSTART:20270109T100000Z
+DTEND:20270109T180000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117116301480419794\n\nSu
+	mmoner skirmish • 1v1 • Constructed\nPrix : 15\,00 €\nJoueurs : 5/16
+URL:https://playriftbound.com/en-US/events/117116301480419794
+GEO:48.0003147;0.19859259999999998
+LOCATION:20 Rue nationale\, 72000 Le Mans\, France
+LAST-MODIFIED:20261207T094800Z
+END:VEVENT
+BEGIN:VEVENT
+UID:117648227201046073@playriftbound.com
+SUMMARY:La boite à Jeux - NEXUS NIGHT
+DTSTAMP:20261207T104834Z
+DTSTART:20270116T130000Z
+DTEND:20270116T160000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117648227201046073\n\nNe
+	xus night • 1v1 • Constructed\nPrix : Gratuit\nJoueurs : 0/16
+URL:https://playriftbound.com/en-US/events/117648227201046073
+GEO:48.0003147;0.19859259999999998
+LOCATION:20 Rue nationale\, 72000 Le Mans\, France
+LAST-MODIFIED:20261207T094800Z
+END:VEVENT
+BEGIN:VEVENT
+UID:117523469620092330@playriftbound.com
+SUMMARY:Ludotrotter Le Mans - Avant Première Legacy
+DTSTAMP:20261207T104834Z
+DTSTART:20270122T183000Z
+DTEND:20270122T213000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117523469620092330\n\nPr
+	e rift • 1v1 • Limited sealed\nPrix : 34\,00 €\nJoueurs : 0/18
+URL:https://playriftbound.com/en-US/events/117523469620092330
 GEO:48.004934999999996;0.19318839999999998
 LOCATION:10 Rue Hippolyte Lecornue\, 72100 Le Mans\, France
-LAST-MODIFIED:20260828T075000Z
+LAST-MODIFIED:20261207T094800Z
 END:VEVENT
 BEGIN:VEVENT
-UID:8iW0PnZZeR77-rABcYT6q
-SUMMARY:La Boîte à Jeux - Vendetta Summoner Skirmish II
-DTSTAMP:20260828T075012Z
-DTSTART:20260919T080000Z
-DTEND:20260919T144000Z
-DESCRIPTION:C'est reparti pour le deuxieme summoner skirmish :)
-URL:https://locator.riftbound.uvsgames.com/events/520385
-GEO:48.000268;0.198692
-LOCATION:20 Bis Rue nationale\, Le Mans\, Pays de la Loire\, 72000\, FR
-LAST-MODIFIED:20260828T075000Z
+UID:117586961319634961@playriftbound.com
+SUMMARY:La boite à Jeux - Avant Première Set 6 : Héritage
+DTSTAMP:20261207T104834Z
+DTSTART:20270122T183000Z
+DTEND:20270122T213000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117586961319634961\n\nPr
+	e rift • 1v1 • Limited sealed\nPrix : 35\,00 €\nJoueurs : 1/18
+URL:https://playriftbound.com/en-US/events/117586961319634961
+GEO:48.0003147;0.19859259999999998
+LOCATION:20 Rue nationale\, 72000 Le Mans\, France
+LAST-MODIFIED:20261207T094800Z
 END:VEVENT
 BEGIN:VEVENT
-UID:95JZDZDtr2XWaiQI0gtSg
-SUMMARY:Ludotrotter Lemans - Saturday Morning Summoners' League
-DTSTAMP:20260828T075012Z
-DTSTART:20260919T083000Z
-DTEND:20260919T110000Z
-DESCRIPTION:Pour en savoir plus sur ce nouveau format\, rejoignez notre Dis
-	cord Ludotrotter Le Mans !\n\nCe format vous propose des matchs rapides en
-	 BO1 de 30 minutes. Pendant 7 semaines\, chaque participation vous permett
-	ra de gagner des points afin de progresser dans le classement de votre bou
-	tique.\n\nGravissez les différents rangs\, de Fer à Diamant\, et débloquez
-	 des récompenses exclusives à chaque nouveau palier atteint !
-URL:https://locator.riftbound.uvsgames.com/events/813311
+UID:117520934405257239@playriftbound.com
+SUMMARY:Ecoloustik - AP set 6 Heritage
+DTSTAMP:20261207T104834Z
+DTSTART:20270122T190000Z
+DTEND:20270122T220000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117520934405257239\n\nPr
+	e rift • 1v1 • Limited sealed\nPrix : 35\,00 €\nJoueurs : 4/16
+URL:https://playriftbound.com/en-US/events/117520934405257239
+GEO:48.033486599999996;0.1746769
+LOCATION:122 Rue Albert Einstein\, 72000 Le Mans\, France
+LAST-MODIFIED:20261207T094800Z
+END:VEVENT
+BEGIN:VEVENT
+UID:117632846912872447@playriftbound.com
+SUMMARY:Sortilèges Le Mans - Sortilèges le man Pré-rift legacy
+DTSTAMP:20261207T104834Z
+DTSTART:20270123T130000Z
+DTEND:20270123T160000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117632846912872447\n\nPr
+	e rift • 1v1 • Limited sealed\nPrix : 43\,00 €\nJoueurs : 1/16
+URL:https://playriftbound.com/en-US/events/117632846912872447
+GEO:48.0042298;0.1950167
+LOCATION:1 Rue Gambetta\, 72000 Le Mans\, France
+LAST-MODIFIED:20261207T094800Z
+END:VEVENT
+BEGIN:VEVENT
+UID:117523487993175491@playriftbound.com
+SUMMARY:Ludotrotter Le Mans - Avant Première Legacy
+DTSTAMP:20261207T104834Z
+DTSTART:20270123T133000Z
+DTEND:20270123T163000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117523487993175491\n\nPr
+	e rift • 1v1 • Limited sealed\nPrix : 34\,00 €\nJoueurs : 0/18
+URL:https://playriftbound.com/en-US/events/117523487993175491
 GEO:48.004934999999996;0.19318839999999998
 LOCATION:10 Rue Hippolyte Lecornue\, 72100 Le Mans\, France
-LAST-MODIFIED:20260828T075000Z
+LAST-MODIFIED:20261207T094800Z
 END:VEVENT
 BEGIN:VEVENT
-UID:mZ18i31PB03QTQBKUcuGC
-SUMMARY:Ludotrotter Lemans - Saturday Morning Summoners' League
-DTSTAMP:20260828T075012Z
-DTSTART:20260926T083000Z
-DTEND:20260926T110000Z
-DESCRIPTION:Pour en savoir plus sur ce nouveau format\, rejoignez notre Dis
-	cord Ludotrotter Le Mans !\n\nCe format vous propose des matchs rapides en
-	 BO1 de 30 minutes. Pendant 7 semaines\, chaque participation vous permett
-	ra de gagner des points afin de progresser dans le classement de votre bou
-	tique.\n\nGravissez les différents rangs\, de Fer à Diamant\, et débloquez
-	 des récompenses exclusives à chaque nouveau palier atteint !
-URL:https://locator.riftbound.uvsgames.com/events/813316
+UID:117523491975915764@playriftbound.com
+SUMMARY:Ludotrotter Le Mans - Avant Première Legacy
+DTSTAMP:20261207T104834Z
+DTSTART:20270124T090000Z
+DTEND:20270124T170000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117523491975915764\n\nPr
+	e rift • 1v1 • Limited sealed\nPrix : 34\,00 €\nJoueurs : 2/18
+URL:https://playriftbound.com/en-US/events/117523491975915764
 GEO:48.004934999999996;0.19318839999999998
 LOCATION:10 Rue Hippolyte Lecornue\, 72100 Le Mans\, France
-LAST-MODIFIED:20260828T075000Z
+LAST-MODIFIED:20261207T094800Z
 END:VEVENT
 BEGIN:VEVENT
-UID:zoOZfQkMy8Yyl1wp6gnlH
-SUMMARY:Ecoloustik - Vendetta Summoner Skirmish II
-DTSTAMP:20260828T075012Z
-DTSTART:20260926T170000Z
-DTEND:20260926T225000Z
-DESCRIPTION:Tournoi en 1v1. PAF 12€\nInscription à 18h30. Début du tournoi 
-	à 19h\n2 boosters pour chaques participants + lot offret par Riftbound (ca
-	rtes + tapis)\nLe gagnant reçois un bail pour un regional !
-URL:https://locator.riftbound.uvsgames.com/events/499356
-GEO:48.0329431;0.1748939
-LOCATION:122 Rue Albert Einstein\, Le Mans\, Pays de la Loire\, 72000\, FR
-LAST-MODIFIED:20260828T075000Z
+UID:117598816017669997@playriftbound.com
+SUMMARY:Ecoloustik - Ap set 6 Heritage
+DTSTAMP:20261207T104834Z
+DTSTART:20270124T123000Z
+DTEND:20270124T153000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117598816017669997\n\nPr
+	e rift • 1v1 • Limited sealed\nPrix : 35\,00 €\nJoueurs : 5/16
+URL:https://playriftbound.com/en-US/events/117598816017669997
+GEO:48.033486599999996;0.1746769
+LOCATION:122 Rue Albert Einstein\, 72000 Le Mans\, France
+LAST-MODIFIED:20261207T094800Z
 END:VEVENT
 BEGIN:VEVENT
-UID:Xp97UFi5Zea0tCeA8it1q
-SUMMARY:Ludotrotter Lemans - Saturday Morning Summoners' League
-DTSTAMP:20260828T075012Z
-DTSTART:20261003T083000Z
-DTEND:20261003T110000Z
-DESCRIPTION:Pour en savoir plus sur ce nouveau format\, rejoignez notre Dis
-	cord Ludotrotter Le Mans !\n\nCe format vous propose des matchs rapides en
-	 BO1 de 30 minutes. Pendant 7 semaines\, chaque participation vous permett
-	ra de gagner des points afin de progresser dans le classement de votre bou
-	tique.\n\nGravissez les différents rangs\, de Fer à Diamant\, et débloquez
-	 des récompenses exclusives à chaque nouveau palier atteint !
-URL:https://locator.riftbound.uvsgames.com/events/813317
+UID:117523495040575733@playriftbound.com
+SUMMARY:Ludotrotter Le Mans - Avant Première Legacy
+DTSTAMP:20261207T104834Z
+DTSTART:20270124T130000Z
+DTEND:20270124T160000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117523495040575733\n\nPr
+	e rift • 1v1 • Limited sealed\nPrix : 34\,00 €\nJoueurs : 0/18
+URL:https://playriftbound.com/en-US/events/117523495040575733
 GEO:48.004934999999996;0.19318839999999998
 LOCATION:10 Rue Hippolyte Lecornue\, 72100 Le Mans\, France
-LAST-MODIFIED:20260828T075000Z
+LAST-MODIFIED:20261207T094800Z
 END:VEVENT
 BEGIN:VEVENT
-UID:ex0cYI34DL0qothoElCC1
-SUMMARY:sortileges le mans - Wednesday Evening Vendetta Summoner Skirmish I
-	I
-DTSTAMP:20260828T075012Z
-DTSTART:20261007T180000Z
-DTEND:20261007T235000Z
-DESCRIPTION:Wednesday Evening Vendetta Summoner Skirmish II
-URL:https://locator.riftbound.uvsgames.com/events/502668
-GEO:48.0042587;0.1950965
-LOCATION:1 b Rue Gambetta\, La Visitation\, Le Mans\, Pays de la Loire\, 72
-	000\, FR
-LAST-MODIFIED:20260828T075000Z
+UID:117598800687806482@playriftbound.com
+SUMMARY:Ecoloustik - Ap Heritage set 6
+DTSTAMP:20261207T104834Z
+DTSTART:20270127T190000Z
+DTEND:20270127T220000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117598800687806482\n\nPr
+	e rift • 1v1 • Limited sealed\nPrix : 35\,00 €\nJoueurs : 3/16
+URL:https://playriftbound.com/en-US/events/117598800687806482
+GEO:48.033486599999996;0.1746769
+LOCATION:122 Rue Albert Einstein\, 72000 Le Mans\, France
+LAST-MODIFIED:20261207T094800Z
 END:VEVENT
 BEGIN:VEVENT
-UID:IZXVTJ_qEmuiouy5gEWDt
-SUMMARY:Ludotrotter Lemans - Saturday Morning Summoners' League
-DTSTAMP:20260828T075012Z
-DTSTART:20261010T083000Z
-DTEND:20261010T110000Z
-DESCRIPTION:Pour en savoir plus sur ce nouveau format\, rejoignez notre Dis
-	cord Ludotrotter Le Mans !\n\nCe format vous propose des matchs rapides en
-	 BO1 de 30 minutes. Pendant 7 semaines\, chaque participation vous permett
-	ra de gagner des points afin de progresser dans le classement de votre bou
-	tique.\n\nGravissez les différents rangs\, de Fer à Diamant\, et débloquez
-	 des récompenses exclusives à chaque nouveau palier atteint !
-URL:https://locator.riftbound.uvsgames.com/events/813321
+UID:117648222259893700@playriftbound.com
+SUMMARY:La boite à Jeux - NEXUS NIGHT
+DTSTAMP:20261207T104834Z
+DTSTART:20270206T130000Z
+DTEND:20270206T160000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117648222259893700\n\nNe
+	xus night • 1v1 • Constructed\nPrix : 6\,00 €\nJoueurs : 0/16
+URL:https://playriftbound.com/en-US/events/117648222259893700
+GEO:48.0003147;0.19859259999999998
+LOCATION:20 Rue nationale\, 72000 Le Mans\, France
+LAST-MODIFIED:20261207T094800Z
+END:VEVENT
+BEGIN:VEVENT
+UID:117598780821122953@playriftbound.com
+SUMMARY:Ecoloustik - Nexus Cup Heritage
+DTSTAMP:20261207T104834Z
+DTSTART:20270207T113000Z
+DTEND:20270207T143000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117598780821122953\n\nNe
+	xus cup • 1v1 • Constructed\nPrix : 15\,00 €\nJoueurs : 1/16
+URL:https://playriftbound.com/en-US/events/117598780821122953
+GEO:48.033486599999996;0.1746769
+LOCATION:122 Rue Albert Einstein\, 72000 Le Mans\, France
+LAST-MODIFIED:20261207T094800Z
+END:VEVENT
+BEGIN:VEVENT
+UID:117587118167655592@playriftbound.com
+SUMMARY:La boite à Jeux - Nexus Cup Héritage
+DTSTAMP:20261207T104834Z
+DTSTART:20270213T090000Z
+DTEND:20270213T120000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117587118167655592\n\nNe
+	xus cup • 1v1 • Constructed\nPrix : 15\,00 €\nJoueurs : 0/32
+URL:https://playriftbound.com/en-US/events/117587118167655592
+GEO:48.0003147;0.19859259999999998
+LOCATION:20 Rue nationale\, 72000 Le Mans\, France
+LAST-MODIFIED:20261207T094800Z
+END:VEVENT
+BEGIN:VEVENT
+UID:117598224016056385@playriftbound.com
+SUMMARY:Ludotrotter Le Mans - Legacy Nexus Cup
+DTSTAMP:20261207T104834Z
+DTSTART:20270314T080000Z
+DTEND:20270314T110000Z
+DESCRIPTION:https://playriftbound.com/en-US/events/117598224016056385\n\nNe
+	xus cup • 1v1 • Constructed\nPrix : 15\,00 €\nJoueurs : 0/32
+URL:https://playriftbound.com/en-US/events/117598224016056385
 GEO:48.004934999999996;0.19318839999999998
 LOCATION:10 Rue Hippolyte Lecornue\, 72100 Le Mans\, France
-LAST-MODIFIED:20260828T075000Z
-END:VEVENT
-BEGIN:VEVENT
-UID:k2-GglsvNcJ8ZLZzWfwnP
-SUMMARY:La Boîte à Jeux - Avant première Radiance VO - 1v1
-DTSTAMP:20260828T075012Z
-DTSTART:20261016T173000Z
-DTEND:20261016T205000Z
-DESCRIPTION:Avant première Radiance en anglais
-URL:https://locator.riftbound.uvsgames.com/events/873229
-GEO:48.000268;0.198692
-LOCATION:20 Bis Rue nationale\, Le Mans\, Pays de la Loire\, 72000\, FR
-LAST-MODIFIED:20260828T075000Z
+LAST-MODIFIED:20261207T094800Z
 END:VEVENT
 END:VCALENDAR
